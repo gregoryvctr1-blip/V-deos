@@ -1,3 +1,5 @@
 .hyperframes/
 node_modules/
 brutos/
+motions/*/assets/bruto*.mp4
+motions/*/assets/voz16k.wav

@@ -1,0 +1,938 @@
+[
+  {
+    "text": "Cotas",
+    "start": 0.08,
+    "end": 0.36,
+    "id": "w0"
+  },
+  {
+    "text": "para",
+    "start": 0.37,
+    "end": 0.7,
+    "id": "w1"
+  },
+  {
+    "text": "o",
+    "start": 0.7,
+    "end": 0.78,
+    "id": "w2"
+  },
+  {
+    "text": "público",
+    "start": 0.78,
+    "end": 1.33,
+    "id": "w3"
+  },
+  {
+    "text": "LGBT",
+    "start": 1.33,
+    "end": 1.58,
+    "id": "w4"
+  },
+  {
+    "text": "na",
+    "start": 1.69,
+    "end": 1.8,
+    "id": "w5"
+  },
+  {
+    "text": "cidade",
+    "start": 1.8,
+    "end": 2.32,
+    "id": "w6"
+  },
+  {
+    "text": "de",
+    "start": 2.32,
+    "end": 2.5,
+    "id": "w7"
+  },
+  {
+    "text": "Aracaju.",
+    "start": 2.5,
+    "end": 3.28,
+    "id": "w8"
+  },
+  {
+    "text": "É",
+    "start": 3.28,
+    "end": 3.42,
+    "id": "w9"
+  },
+  {
+    "text": "isso",
+    "start": 3.42,
+    "end": 3.67,
+    "id": "w10"
+  },
+  {
+    "text": "mesmo",
+    "start": 3.68,
+    "end": 4.07,
+    "id": "w11"
+  },
+  {
+    "text": "que",
+    "start": 4.07,
+    "end": 4.31,
+    "id": "w12"
+  },
+  {
+    "text": "você",
+    "start": 4.31,
+    "end": 4.62,
+    "id": "w13"
+  },
+  {
+    "text": "ouviu.",
+    "start": 4.63,
+    "end": 5.2,
+    "id": "w14"
+  },
+  {
+    "text": "Hoje",
+    "start": 5.42,
+    "end": 5.6,
+    "id": "w15"
+  },
+  {
+    "text": "na",
+    "start": 5.6,
+    "end": 5.76,
+    "id": "w16"
+  },
+  {
+    "text": "Câmara",
+    "start": 5.76,
+    "end": 6.24,
+    "id": "w17"
+  },
+  {
+    "text": "Municipal",
+    "start": 6.24,
+    "end": 7,
+    "id": "w18"
+  },
+  {
+    "text": "nós",
+    "start": 7,
+    "end": 7.2,
+    "id": "w19"
+  },
+  {
+    "text": "discutimos",
+    "start": 7.32,
+    "end": 7.96,
+    "id": "w20"
+  },
+  {
+    "text": "o",
+    "start": 7.96,
+    "end": 8.03,
+    "id": "w21"
+  },
+  {
+    "text": "projeto",
+    "start": 8.03,
+    "end": 8.27,
+    "id": "w22"
+  },
+  {
+    "text": "de",
+    "start": 8.61,
+    "end": 8.73,
+    "id": "w23"
+  },
+  {
+    "text": "lei",
+    "start": 8.73,
+    "end": 9,
+    "id": "w24"
+  },
+  {
+    "text": "de",
+    "start": 9,
+    "end": 9.08,
+    "id": "w25"
+  },
+  {
+    "text": "autoria",
+    "start": 9.08,
+    "end": 9.56,
+    "id": "w26"
+  },
+  {
+    "text": "da",
+    "start": 9.7,
+    "end": 9.71,
+    "id": "w27"
+  },
+  {
+    "text": "vereadora",
+    "start": 9.71,
+    "end": 10.11,
+    "id": "w28"
+  },
+  {
+    "text": "Sonia",
+    "start": 10.11,
+    "end": 10.37,
+    "id": "w29"
+  },
+  {
+    "text": "Meire",
+    "start": 10.52,
+    "end": 10.92,
+    "id": "w30"
+  },
+  {
+    "text": "que",
+    "start": 10.93,
+    "end": 11.23,
+    "id": "w31"
+  },
+  {
+    "text": "buscava",
+    "start": 11.32,
+    "end": 11.98,
+    "id": "w32"
+  },
+  {
+    "text": "criar",
+    "start": 12.07,
+    "end": 12.61,
+    "id": "w33"
+  },
+  {
+    "text": "o",
+    "start": 12.61,
+    "end": 12.72,
+    "id": "w34"
+  },
+  {
+    "text": "selo",
+    "start": 12.72,
+    "end": 13.17,
+    "id": "w35"
+  },
+  {
+    "text": "da",
+    "start": 13.17,
+    "end": 13.37,
+    "id": "w36"
+  },
+  {
+    "text": "empresa",
+    "start": 13.71,
+    "end": 14.18,
+    "id": "w37"
+  },
+  {
+    "text": "amiga",
+    "start": 14.18,
+    "end": 14.64,
+    "id": "w38"
+  },
+  {
+    "text": "do",
+    "start": 14.8,
+    "end": 14.96,
+    "id": "w39"
+  },
+  {
+    "text": "público",
+    "start": 14.96,
+    "end": 15.75,
+    "id": "w40"
+  },
+  {
+    "text": "LGBT",
+    "start": 15.75,
+    "end": 16.27,
+    "id": "w41"
+  },
+  {
+    "text": "e",
+    "start": 16.28,
+    "end": 16.39,
+    "id": "w42"
+  },
+  {
+    "text": "também",
+    "start": 16.39,
+    "end": 17.05,
+    "id": "w43"
+  },
+  {
+    "text": "previa",
+    "start": 17.05,
+    "end": 17.72,
+    "id": "w44"
+  },
+  {
+    "text": "uma",
+    "start": 17.72,
+    "end": 17.81,
+    "id": "w45"
+  },
+  {
+    "text": "criação",
+    "start": 17.95,
+    "end": 18.38,
+    "id": "w46"
+  },
+  {
+    "text": "de",
+    "start": 18.38,
+    "end": 18.42,
+    "id": "w47"
+  },
+  {
+    "text": "cota,",
+    "start": 18.55,
+    "end": 18.96,
+    "id": "w48"
+  },
+  {
+    "text": "um",
+    "start": 18.96,
+    "end": 19.1,
+    "id": "w49"
+  },
+  {
+    "text": "percentual",
+    "start": 19.1,
+    "end": 19.8,
+    "id": "w50"
+  },
+  {
+    "text": "específico",
+    "start": 19.92,
+    "end": 20.56,
+    "id": "w51"
+  },
+  {
+    "text": "para",
+    "start": 20.56,
+    "end": 20.85,
+    "id": "w52"
+  },
+  {
+    "text": "poder",
+    "start": 20.85,
+    "end": 20.91,
+    "id": "w53"
+  },
+  {
+    "text": "se",
+    "start": 21.21,
+    "end": 21.35,
+    "id": "w54"
+  },
+  {
+    "text": "atingir",
+    "start": 21.35,
+    "end": 21.85,
+    "id": "w55"
+  },
+  {
+    "text": "desse",
+    "start": 21.85,
+    "end": 22.14,
+    "id": "w56"
+  },
+  {
+    "text": "objetivo.",
+    "start": 22.3,
+    "end": 22.8,
+    "id": "w57"
+  },
+  {
+    "text": "Nós",
+    "start": 23.26,
+    "end": 23.36,
+    "id": "w58"
+  },
+  {
+    "text": "nos",
+    "start": 23.36,
+    "end": 23.6,
+    "id": "w59"
+  },
+  {
+    "text": "posicionamos",
+    "start": 23.6,
+    "end": 24.56,
+    "id": "w60"
+  },
+  {
+    "text": "enquanto",
+    "start": 24.56,
+    "end": 25.19,
+    "id": "w61"
+  },
+  {
+    "text": "Comissão",
+    "start": 25.21,
+    "end": 25.85,
+    "id": "w62"
+  },
+  {
+    "text": "de",
+    "start": 25.85,
+    "end": 26.01,
+    "id": "w63"
+  },
+  {
+    "text": "Justiça",
+    "start": 26.01,
+    "end": 26.57,
+    "id": "w64"
+  },
+  {
+    "text": "e",
+    "start": 26.57,
+    "end": 26.64,
+    "id": "w65"
+  },
+  {
+    "text": "Redação",
+    "start": 26.79,
+    "end": 27.19,
+    "id": "w66"
+  },
+  {
+    "text": "alegando",
+    "start": 27.2,
+    "end": 27.85,
+    "id": "w67"
+  },
+  {
+    "text": "que",
+    "start": 27.85,
+    "end": 28.04,
+    "id": "w68"
+  },
+  {
+    "text": "a",
+    "start": 28.09,
+    "end": 28.16,
+    "id": "w69"
+  },
+  {
+    "text": "criação",
+    "start": 28.16,
+    "end": 28.76,
+    "id": "w70"
+  },
+  {
+    "text": "de",
+    "start": 28.98,
+    "end": 29.01,
+    "id": "w71"
+  },
+  {
+    "text": "cotas",
+    "start": 29.01,
+    "end": 29.38,
+    "id": "w72"
+  },
+  {
+    "text": "para",
+    "start": 29.51,
+    "end": 29.79,
+    "id": "w73"
+  },
+  {
+    "text": "o",
+    "start": 29.79,
+    "end": 29.88,
+    "id": "w74"
+  },
+  {
+    "text": "público",
+    "start": 29.88,
+    "end": 30.45,
+    "id": "w75"
+  },
+  {
+    "text": "LGBT",
+    "start": 30.53,
+    "end": 30.76,
+    "id": "w76"
+  },
+  {
+    "text": "era",
+    "start": 30.88,
+    "end": 31.11,
+    "id": "w77"
+  },
+  {
+    "text": "uma",
+    "start": 31.11,
+    "end": 31.37,
+    "id": "w78"
+  },
+  {
+    "text": "criação",
+    "start": 31.37,
+    "end": 31.92,
+    "id": "w79"
+  },
+  {
+    "text": "ilegal",
+    "start": 31.96,
+    "end": 32.39,
+    "id": "w80"
+  },
+  {
+    "text": "tendo",
+    "start": 32.51,
+    "end": 32.92,
+    "id": "w81"
+  },
+  {
+    "text": "em",
+    "start": 32.92,
+    "end": 33.1,
+    "id": "w82"
+  },
+  {
+    "text": "vista",
+    "start": 33.1,
+    "end": 33.54,
+    "id": "w83"
+  },
+  {
+    "text": "que",
+    "start": 33.54,
+    "end": 33.76,
+    "id": "w84"
+  },
+  {
+    "text": "não",
+    "start": 34.13,
+    "end": 34.2,
+    "id": "w85"
+  },
+  {
+    "text": "há",
+    "start": 34.2,
+    "end": 34.36,
+    "id": "w86"
+  },
+  {
+    "text": "lei",
+    "start": 34.36,
+    "end": 34.6,
+    "id": "w87"
+  },
+  {
+    "text": "federal",
+    "start": 34.6,
+    "end": 35.16,
+    "id": "w88"
+  },
+  {
+    "text": "que",
+    "start": 35.3,
+    "end": 35.36,
+    "id": "w89"
+  },
+  {
+    "text": "regulamente",
+    "start": 35.36,
+    "end": 36.1,
+    "id": "w90"
+  },
+  {
+    "text": "essa",
+    "start": 36.1,
+    "end": 36.37,
+    "id": "w91"
+  },
+  {
+    "text": "matéria,",
+    "start": 36.37,
+    "end": 36.96,
+    "id": "w92"
+  },
+  {
+    "text": "por",
+    "start": 36.96,
+    "end": 37.08,
+    "id": "w93"
+  },
+  {
+    "text": "isso",
+    "start": 37.2,
+    "end": 37.43,
+    "id": "w94"
+  },
+  {
+    "text": "esse",
+    "start": 37.43,
+    "end": 37.7,
+    "id": "w95"
+  },
+  {
+    "text": "trecho",
+    "start": 37.7,
+    "end": 38.1,
+    "id": "w96"
+  },
+  {
+    "text": "do",
+    "start": 38.1,
+    "end": 38.19,
+    "id": "w97"
+  },
+  {
+    "text": "projeto",
+    "start": 38.49,
+    "end": 38.7,
+    "id": "w98"
+  },
+  {
+    "text": "de",
+    "start": 38.71,
+    "end": 38.83,
+    "id": "w99"
+  },
+  {
+    "text": "lei",
+    "start": 38.83,
+    "end": 39.03,
+    "id": "w100"
+  },
+  {
+    "text": "foi",
+    "start": 39.03,
+    "end": 39.23,
+    "id": "w101"
+  },
+  {
+    "text": "derrubado",
+    "start": 39.23,
+    "end": 39.82,
+    "id": "w102"
+  },
+  {
+    "text": "e",
+    "start": 39.82,
+    "end": 39.88,
+    "id": "w103"
+  },
+  {
+    "text": "foi",
+    "start": 39.88,
+    "end": 40.08,
+    "id": "w104"
+  },
+  {
+    "text": "retirado",
+    "start": 40.34,
+    "end": 40.9,
+    "id": "w105"
+  },
+  {
+    "text": "para",
+    "start": 40.9,
+    "end": 41.25,
+    "id": "w106"
+  },
+  {
+    "text": "que",
+    "start": 41.25,
+    "end": 41.51,
+    "id": "w107"
+  },
+  {
+    "text": "Aracaju",
+    "start": 41.51,
+    "end": 42.11,
+    "id": "w108"
+  },
+  {
+    "text": "não",
+    "start": 42.11,
+    "end": 42.37,
+    "id": "w109"
+  },
+  {
+    "text": "tenha",
+    "start": 42.37,
+    "end": 42.78,
+    "id": "w110"
+  },
+  {
+    "text": "cota",
+    "start": 42.86,
+    "end": 43.15,
+    "id": "w111"
+  },
+  {
+    "text": "para",
+    "start": 43.15,
+    "end": 43.23,
+    "id": "w112"
+  },
+  {
+    "text": "o",
+    "start": 43.53,
+    "end": 43.58,
+    "id": "w113"
+  },
+  {
+    "text": "público",
+    "start": 43.58,
+    "end": 44.2,
+    "id": "w114"
+  },
+  {
+    "text": "LGBT.",
+    "start": 44.2,
+    "end": 44.92,
+    "id": "w115"
+  },
+  {
+    "text": "Já",
+    "start": 44.92,
+    "end": 45.06,
+    "id": "w116"
+  },
+  {
+    "text": "quero",
+    "start": 45.06,
+    "end": 45.39,
+    "id": "w117"
+  },
+  {
+    "text": "ressaltar,",
+    "start": 45.39,
+    "end": 46.12,
+    "id": "w118"
+  },
+  {
+    "text": "nenhum",
+    "start": 46.12,
+    "end": 46.53,
+    "id": "w119"
+  },
+  {
+    "text": "preconceito,",
+    "start": 46.53,
+    "end": 47.4,
+    "id": "w120"
+  },
+  {
+    "text": "nenhuma",
+    "start": 47.4,
+    "end": 47.88,
+    "id": "w121"
+  },
+  {
+    "text": "discussão",
+    "start": 47.88,
+    "end": 48.48,
+    "id": "w122"
+  },
+  {
+    "text": "em",
+    "start": 48.58,
+    "end": 48.62,
+    "id": "w123"
+  },
+  {
+    "text": "relação",
+    "start": 48.62,
+    "end": 49.1,
+    "id": "w124"
+  },
+  {
+    "text": "ao",
+    "start": 49.1,
+    "end": 49.22,
+    "id": "w125"
+  },
+  {
+    "text": "público",
+    "start": 49.34,
+    "end": 49.75,
+    "id": "w126"
+  },
+  {
+    "text": "LGBT,",
+    "start": 50.21,
+    "end": 50.47,
+    "id": "w127"
+  },
+  {
+    "text": "porém",
+    "start": 50.47,
+    "end": 51.14,
+    "id": "w128"
+  },
+  {
+    "text": "nós",
+    "start": 51.3,
+    "end": 51.39,
+    "id": "w129"
+  },
+  {
+    "text": "não",
+    "start": 51.39,
+    "end": 51.62,
+    "id": "w130"
+  },
+  {
+    "text": "podemos",
+    "start": 51.62,
+    "end": 52.15,
+    "id": "w131"
+  },
+  {
+    "text": "criar",
+    "start": 52.15,
+    "end": 52.53,
+    "id": "w132"
+  },
+  {
+    "text": "uma",
+    "start": 52.53,
+    "end": 52.74,
+    "id": "w133"
+  },
+  {
+    "text": "cota",
+    "start": 52.83,
+    "end": 53.06,
+    "id": "w134"
+  },
+  {
+    "text": "específica",
+    "start": 53.06,
+    "end": 53.82,
+    "id": "w135"
+  },
+  {
+    "text": "de",
+    "start": 53.82,
+    "end": 53.97,
+    "id": "w136"
+  },
+  {
+    "text": "emprego",
+    "start": 53.97,
+    "end": 54.5,
+    "id": "w137"
+  },
+  {
+    "text": "de",
+    "start": 54.5,
+    "end": 54.65,
+    "id": "w138"
+  },
+  {
+    "text": "trabalho",
+    "start": 54.65,
+    "end": 55.24,
+    "id": "w139"
+  },
+  {
+    "text": "para",
+    "start": 55.26,
+    "end": 55.43,
+    "id": "w140"
+  },
+  {
+    "text": "esse",
+    "start": 55.58,
+    "end": 55.86,
+    "id": "w141"
+  },
+  {
+    "text": "público,",
+    "start": 55.86,
+    "end": 56.64,
+    "id": "w142"
+  },
+  {
+    "text": "sendo",
+    "start": 56.78,
+    "end": 57.09,
+    "id": "w143"
+  },
+  {
+    "text": "que",
+    "start": 57.09,
+    "end": 57.36,
+    "id": "w144"
+  },
+  {
+    "text": "este",
+    "start": 57.36,
+    "end": 57.72,
+    "id": "w145"
+  },
+  {
+    "text": "público",
+    "start": 57.72,
+    "end": 58.35,
+    "id": "w146"
+  },
+  {
+    "text": "é",
+    "start": 58.35,
+    "end": 58.44,
+    "id": "w147"
+  },
+  {
+    "text": "igual",
+    "start": 58.44,
+    "end": 58.89,
+    "id": "w148"
+  },
+  {
+    "text": "a",
+    "start": 58.89,
+    "end": 58.97,
+    "id": "w149"
+  },
+  {
+    "text": "todos",
+    "start": 58.97,
+    "end": 59.43,
+    "id": "w150"
+  },
+  {
+    "text": "os",
+    "start": 59.43,
+    "end": 59.61,
+    "id": "w151"
+  },
+  {
+    "text": "outros",
+    "start": 59.61,
+    "end": 60.15,
+    "id": "w152"
+  },
+  {
+    "text": "em",
+    "start": 60.15,
+    "end": 60.33,
+    "id": "w153"
+  },
+  {
+    "text": "nossa",
+    "start": 60.33,
+    "end": 60.72,
+    "id": "w154"
+  },
+  {
+    "text": "sociedade.",
+    "start": 60.78,
+    "end": 61.6,
+    "id": "w155"
+  }
+]

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cal Sans"; src: url("assets/fonts/CalSans.woff2") format("woff2"); font-weight: 400 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; }
+      #bruto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* Legendas: CalSans branca, sem contorno, poucas palavras */
+      #caps { position: absolute; inset: 0; }
+      .cap { position: absolute; left: 60px; top: 1110px; width: 960px; height: 140px; display: flex; align-items: center; justify-content: center; }
+      .cap span {
+        display: block; color: #fff; font-family: "Cal Sans", sans-serif; font-size: 78px; line-height: 1.05;
+        letter-spacing: -0.035em; text-align: center; white-space: nowrap;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.55), 0 0 24px rgba(0,0,0,0.35);
+      }
+
+      /* Trechos do projeto de lei */
+      .dim { position: absolute; inset: 0; }
+      .dim div { position: absolute; inset: 0; background: rgba(5,12,25,0.45); }
+      .doc { position: absolute; inset: 0; }
+      .paper { position: absolute; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+      #paperA { left: 40px; top: 230px; width: 1000px; height: 653px; }
+      .paperB { left: 40px; top: 430px; width: 1000px; height: 238px; }
+      .paper img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+      .hl { position: absolute; background: rgba(255,214,0,0.55); mix-blend-mode: multiply; border-radius: 4px; }
+      .chip {
+        position: absolute; left: 40px; top: 352px; height: 60px; padding: 0 24px; border-radius: 30px;
+        background: #ffd600; color: #111; font-family: "Cal Sans", sans-serif; font-size: 34px; line-height: 60px; letter-spacing: -0.01em;
+      }
+      .strike { position: absolute; height: 7px; background: #e11d2e; border-radius: 4px; }
+      #stamp {
+        position: absolute; left: 640px; top: 628px; padding: 10px 26px; border: 8px solid #e11d2e; border-radius: 14px;
+        color: #e11d2e; font-family: "Cal Sans", sans-serif; font-size: 64px; letter-spacing: 0.04em; background: rgba(255,255,255,0.92);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.81" data-width="1080" data-height="1920">
+      <video id="bruto" class="clip" src="assets/bruto.mp4" data-start="0" data-duration="61.81" data-track-index="0" data-has-audio="true" playsinline></video>
+
+      <!-- escurece o fundo enquanto o documento aparece -->
+      <div id="dimA" class="clip dim" data-start="7.0" data-duration="7.7" data-track-index="1" data-track-kind="graphics"><div id="dimAi"></div></div>
+      <div id="dimB" class="clip dim" data-start="16.9" data-duration="5.6" data-track-index="1" data-track-kind="graphics"><div id="dimBi"></div></div>
+      <div id="dimC" class="clip dim" data-start="37.3" data-duration="4.4" data-track-index="1" data-track-kind="graphics"><div id="dimCi"></div></div>
+
+      <!-- 1) cabeçalho: autoria e ementa -->
+      <div id="docA" class="clip doc" data-start="7.0" data-duration="7.7" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap>
+        <div id="paperA" class="paper">
+          <img src="assets/pl-cabecalho.png" alt="PL 329/2025 - cabeçalho" />
+          <div id="hlAutoria" class="hl" style="left:7px;top:440px;width:461px;height:33px;"></div>
+          <div id="hlEmenta" class="hl" style="left:497px;top:520px;width:495px;height:128px;"></div>
+        </div>
+      </div>
+
+      <!-- 2) Art. 1º: a cota -->
+      <div id="docB" class="clip doc" data-start="16.9" data-duration="5.6" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap>
+        <div id="chipB" class="chip">PL nº 329/2025 · Art. 1º</div>
+        <div id="paperB" class="paper paperB">
+          <img src="assets/pl-art1.png" alt="PL 329/2025 - Art. 1º" />
+          <div id="hlCotasB" class="hl" style="left:176px;top:153px;width:514px;height:33px;"></div>
+        </div>
+      </div>
+
+      <!-- 3) o trecho das cotas é retirado -->
+      <div id="docC" class="clip doc" data-start="37.3" data-duration="4.4" data-track-index="2" data-track-kind="graphics" data-layout-allow-overlap>
+        <div id="chipC" class="chip">PL nº 329/2025 · Art. 1º</div>
+        <div id="paperC" class="paper paperB">
+          <img src="assets/pl-art1-retirado.png" alt="PL 329/2025 - Art. 1º" />
+          <div id="hlCotasC" class="hl" style="left:176px;top:153px;width:514px;height:33px;"></div>
+          <div id="strikeC" class="strike" style="left:180px;top:169px;width:506px;"></div>
+        </div>
+        <div id="stamp">RETIRADO</div>
+      </div>
+
+      <div id="caps" data-track-kind="captions">
+        <div id="c0" class="clip cap" data-start="0.08" data-duration="0.29"><span>Cotas</span></div>
+        <div id="c1" class="clip cap" data-start="0.37" data-duration="0.96"><span>para o público</span></div>
+        <div id="c2" class="clip cap" data-start="1.33" data-duration="0.99"><span>LGBT na cidade</span></div>
+        <div id="c3" class="clip cap" data-start="2.32" data-duration="0.96"><span>de Aracaju.</span></div>
+        <div id="c4" class="clip cap" data-start="3.28" data-duration="0.79"><span>É isso mesmo</span></div>
+        <div id="c5" class="clip cap" data-start="4.07" data-duration="1.35"><span>que você ouviu.</span></div>
+        <div id="c6" class="clip cap" data-start="5.42" data-duration="0.82"><span>Hoje na Câmara</span></div>
+        <div id="c7" class="clip cap" data-start="6.24" data-duration="1.08"><span>Municipal nós</span></div>
+        <div id="c8" class="clip cap" data-start="7.32" data-duration="0.64"><span>discutimos</span></div>
+        <div id="c9" class="clip cap" data-start="7.96" data-duration="0.65"><span>o projeto</span></div>
+        <div id="c10" class="clip cap" data-start="8.61" data-duration="0.39"><span>de lei</span></div>
+        <div id="c11" class="clip cap" data-start="9" data-duration="0.7"><span>de autoria</span></div>
+        <div id="c12" class="clip cap" data-start="9.7" data-duration="0.82"><span>da vereadora Sonia</span></div>
+        <div id="c13" class="clip cap" data-start="10.52" data-duration="1.55"><span>Meire que buscava</span></div>
+        <div id="c14" class="clip cap" data-start="12.07" data-duration="1.1"><span>criar o selo</span></div>
+        <div id="c15" class="clip cap" data-start="13.17" data-duration="1.63"><span>da empresa amiga</span></div>
+        <div id="c16" class="clip cap" data-start="14.8" data-duration="1.48"><span>do público LGBT</span></div>
+        <div id="c17" class="clip cap" data-start="16.28" data-duration="1.44"><span>e também previa</span></div>
+        <div id="c18" class="clip cap" data-start="17.72" data-duration="0.66"><span>uma criação</span></div>
+        <div id="c19" class="clip cap" data-start="18.38" data-duration="0.58"><span>de cota,</span></div>
+        <div id="c20" class="clip cap" data-start="18.96" data-duration="0.96"><span>um percentual</span></div>
+        <div id="c21" class="clip cap" data-start="19.92" data-duration="0.64"><span>específico</span></div>
+        <div id="c22" class="clip cap" data-start="20.56" data-duration="0.65"><span>para poder</span></div>
+        <div id="c23" class="clip cap" data-start="21.21" data-duration="1.09"><span>se atingir desse</span></div>
+        <div id="c24" class="clip cap" data-start="22.3" data-duration="0.96"><span>objetivo.</span></div>
+        <div id="c25" class="clip cap" data-start="23.26" data-duration="0.2"><span>Nós</span></div>
+        <div id="c26" class="clip cap" data-start="23.36" data-duration="1.2"><span>nos posicionamos</span></div>
+        <div id="c27" class="clip cap" data-start="24.56" data-duration="1.29"><span>enquanto Comissão</span></div>
+        <div id="c28" class="clip cap" data-start="25.85" data-duration="0.72"><span>de Justiça</span></div>
+        <div id="c29" class="clip cap" data-start="26.57" data-duration="1.28"><span>e Redação alegando</span></div>
+        <div id="c30" class="clip cap" data-start="27.85" data-duration="1.13"><span>que a criação</span></div>
+        <div id="c31" class="clip cap" data-start="28.98" data-duration="0.53"><span>de cotas</span></div>
+        <div id="c32" class="clip cap" data-start="29.51" data-duration="1.02"><span>para o público</span></div>
+        <div id="c33" class="clip cap" data-start="30.53" data-duration="0.58"><span>LGBT era</span></div>
+        <div id="c34" class="clip cap" data-start="31.11" data-duration="1.4"><span>uma criação ilegal</span></div>
+        <div id="c35" class="clip cap" data-start="32.51" data-duration="1.03"><span>tendo em vista</span></div>
+        <div id="c36" class="clip cap" data-start="33.54" data-duration="0.59"><span>que</span></div>
+        <div id="c37" class="clip cap" data-start="34.13" data-duration="0.47"><span>não há lei</span></div>
+        <div id="c38" class="clip cap" data-start="34.6" data-duration="0.7"><span>federal</span></div>
+        <div id="c39" class="clip cap" data-start="35.3" data-duration="0.8"><span>que regulamente</span></div>
+        <div id="c40" class="clip cap" data-start="36.1" data-duration="0.86"><span>essa matéria,</span></div>
+        <div id="c41" class="clip cap" data-start="36.96" data-duration="0.74"><span>por isso esse</span></div>
+        <div id="c42" class="clip cap" data-start="37.7" data-duration="1.01"><span>trecho do projeto</span></div>
+        <div id="c43" class="clip cap" data-start="38.71" data-duration="0.52"><span>de lei foi</span></div>
+        <div id="c44" class="clip cap" data-start="39.23" data-duration="1.11"><span>derrubado e foi</span></div>
+        <div id="c45" class="clip cap" data-start="40.34" data-duration="0.56"><span>retirado</span></div>
+        <div id="c46" class="clip cap" data-start="40.9" data-duration="1.21"><span>para que Aracaju</span></div>
+        <div id="c47" class="clip cap" data-start="42.11" data-duration="1.04"><span>não tenha cota</span></div>
+        <div id="c48" class="clip cap" data-start="43.15" data-duration="1.05"><span>para o público</span></div>
+        <div id="c49" class="clip cap" data-start="44.2" data-duration="0.72"><span>LGBT.</span></div>
+        <div id="c50" class="clip cap" data-start="44.92" data-duration="0.47"><span>Já quero</span></div>
+        <div id="c51" class="clip cap" data-start="45.39" data-duration="0.73"><span>ressaltar,</span></div>
+        <div id="c52" class="clip cap" data-start="46.12" data-duration="0.41"><span>nenhum</span></div>
+        <div id="c53" class="clip cap" data-start="46.53" data-duration="0.87"><span>preconceito,</span></div>
+        <div id="c54" class="clip cap" data-start="47.4" data-duration="1.18"><span>nenhuma discussão</span></div>
+        <div id="c55" class="clip cap" data-start="48.58" data-duration="0.52"><span>em relação</span></div>
+        <div id="c56" class="clip cap" data-start="49.1" data-duration="1.11"><span>ao público</span></div>
+        <div id="c57" class="clip cap" data-start="50.21" data-duration="0.26"><span>LGBT,</span></div>
+        <div id="c58" class="clip cap" data-start="50.47" data-duration="1.15"><span>porém nós não</span></div>
+        <div id="c59" class="clip cap" data-start="51.62" data-duration="0.91"><span>podemos criar</span></div>
+        <div id="c60" class="clip cap" data-start="52.53" data-duration="0.53"><span>uma cota</span></div>
+        <div id="c61" class="clip cap" data-start="53.06" data-duration="0.76"><span>específica</span></div>
+        <div id="c62" class="clip cap" data-start="53.82" data-duration="0.68"><span>de emprego</span></div>
+        <div id="c63" class="clip cap" data-start="54.5" data-duration="0.76"><span>de trabalho</span></div>
+        <div id="c64" class="clip cap" data-start="55.26" data-duration="1.52"><span>para esse público,</span></div>
+        <div id="c65" class="clip cap" data-start="56.78" data-duration="0.94"><span>sendo que este</span></div>
+        <div id="c66" class="clip cap" data-start="57.72" data-duration="1.17"><span>público é igual</span></div>
+        <div id="c67" class="clip cap" data-start="58.89" data-duration="0.54"><span>a todos</span></div>
+        <div id="c68" class="clip cap" data-start="59.43" data-duration="0.72"><span>os outros</span></div>
+        <div id="c69" class="clip cap" data-start="60.15" data-duration="0.63"><span>em nossa</span></div>
+        <div id="c70" class="clip cap" data-start="60.78" data-duration="1.03"><span>sociedade.</span></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // legendas: entrada curta
+      document.querySelectorAll(".cap").forEach((el) => {
+        const t = parseFloat(el.dataset.start);
+        tl.fromTo(el.querySelector("span"), { scale: 0.88, y: 10 }, { scale: 1, y: 0, duration: 0.14, ease: "back.out(2.5)" }, t);
+      });
+
+      const enter = (paper, dim, t) => {
+        tl.fromTo(dim, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, t);
+        tl.fromTo(paper, { y: 120, rotation: -2, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, t);
+      };
+      const leave = (els, dim, t) => {
+        tl.to(els, { y: -80, opacity: 0, duration: 0.3, ease: "power2.in" }, t);
+        tl.to(dim, { opacity: 0, duration: 0.3, ease: "power2.in" }, t);
+      };
+      const mark = (el, t, d = 0.5) => tl.fromTo(el, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: d, ease: "power2.out" }, t);
+
+      // 1) cabeçalho
+      enter("#paperA", "#dimAi", 7.0);
+      mark("#hlAutoria", 9.6);
+      mark("#hlEmenta", 12.55, 0.6);
+      leave(["#paperA"], "#dimAi", 14.35);
+
+      // 2) Art. 1º
+      enter(["#chipB", "#paperB"], "#dimBi", 16.9);
+      mark("#hlCotasB", 18.4, 0.6);
+      leave(["#chipB", "#paperB"], "#dimBi", 22.15);
+
+      // 3) trecho retirado
+      enter(["#chipC", "#paperC"], "#dimCi", 37.3);
+      tl.set("#hlCotasC", { scaleX: 1 }, 37.3);
+      tl.fromTo("#strikeC", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, 39.2);
+      tl.fromTo("#stamp", { scale: 2.2, rotation: -14, opacity: 0 }, { scale: 1, rotation: -10, opacity: 1, duration: 0.3, ease: "power3.in" }, 40.3);
+      leave(["#chipC", "#paperC", "#stamp"], "#dimCi", 41.35);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
