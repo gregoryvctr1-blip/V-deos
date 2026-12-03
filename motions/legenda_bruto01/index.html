@@ -14,7 +14,6 @@
       /* Legendas: CalSans branca, sem contorno, poucas palavras, sem animação */
       #caps { position: absolute; inset: 0; }
       .cap { position: absolute; left: 60px; top: 1110px; width: 960px; height: 140px; display: flex; align-items: center; justify-content: center; }
-      .cap.low { top: 1236px; }
       .cap span {
         display: block; color: #fff; font-family: "Cal Sans", sans-serif; font-size: 78px; line-height: 1.05;
         letter-spacing: -0.035em; text-align: center; white-space: nowrap;
@@ -23,7 +22,7 @@
 
       /* Trechos do projeto de lei: abaixo do rosto, sem cobrir a cabeça */
       .doc { position: absolute; inset: 0; }
-      .paper { position: absolute; left: 70px; top: 925px; width: 940px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.45); }
+      .paper { position: absolute; left: 70px; top: 1080px; width: 940px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.45); }
       #paperA { height: 303px; }
       .paperB { height: 279px; }
       .paper img { position: absolute; left: 0; width: 940px; }
@@ -39,7 +38,7 @@
       .hl { position: absolute; background: rgba(255,214,0,0.55); mix-blend-mode: multiply; border-radius: 4px; }
       .strike { position: absolute; height: 6px; background: #e11d2e; border-radius: 3px; }
       #stamp {
-        position: absolute; left: 690px; top: 878px; padding: 4px 22px; border: 7px solid #e11d2e; border-radius: 12px;
+        position: absolute; left: 690px; top: 1033px; padding: 4px 22px; border: 7px solid #e11d2e; border-radius: 12px;
         color: #e11d2e; font-family: "Cal Sans", sans-serif; font-size: 54px; letter-spacing: 0.04em; background: rgba(255,255,255,0.94);
       }
     </style>
@@ -47,6 +46,9 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="61.81" data-width="1080" data-height="1920">
       <video id="bruto" class="clip" src="assets/bruto.mp4" data-start="0" data-duration="61.81" data-track-index="0" data-has-audio="true" playsinline></video>
+
+      <!-- camada preta usada nos fades -->
+      <div id="fade" class="clip" data-start="0" data-duration="61.81" data-track-index="3" data-track-kind="graphics" style="position:absolute;inset:0;pointer-events:none;"><div id="fadeI" style="position:absolute;inset:0;background:#000;opacity:1;"></div></div>
 
       <!-- 1) cabeçalho: autoria e ementa -->
       <div id="docA" class="clip doc" data-start="7.0" data-duration="7.7" data-track-index="1" data-track-kind="graphics" data-layout-allow-overlap>
@@ -94,98 +96,81 @@
         <div id="c9" class="clip cap" data-start="4.58" data-duration="0.67"><span>ouviu.</span></div>
         <div id="c10" class="clip cap" data-start="5.25" data-duration="0.3"><span>Hoje</span></div>
         <div id="c11" class="clip cap" data-start="5.55" data-duration="0.68"><span>na Câmara</span></div>
-        <div id="c12" class="clip cap" data-start="6.23" data-duration="1.0"><span>Municipal nós</span></div>
-        <div id="c13" class="clip cap low" data-start="7.23" data-duration="0.71"><span>discutimos</span></div>
-        <div id="c14" class="clip cap low" data-start="7.94" data-duration="0.51"><span>o projeto</span></div>
-        <div id="c15" class="clip cap low" data-start="8.45" data-duration="0.55"><span>de lei</span></div>
-        <div id="c16" class="clip cap low" data-start="9.0" data-duration="0.54"><span>de autoria</span></div>
-        <div id="c17" class="clip cap low" data-start="9.54" data-duration="0.49"><span>da vereadora</span></div>
-        <div id="c18" class="clip cap low" data-start="10.03" data-duration="0.85"><span>Sonia Meire</span></div>
-        <div id="c19" class="clip cap low" data-start="10.88" data-duration="1.14"><span>que buscava</span></div>
-        <div id="c20" class="clip cap low" data-start="12.02" data-duration="0.57"><span>criar</span></div>
-        <div id="c21" class="clip cap low" data-start="12.59" data-duration="0.6"><span>o selo</span></div>
-        <div id="c22" class="clip cap low" data-start="13.19" data-duration="0.54"><span>da</span></div>
-        <div id="c23" class="clip cap low" data-start="13.73" data-duration="0.9"><span>empresa amiga</span></div>
-        <div id="c24" class="clip cap low" data-start="14.63" data-duration="1.14"><span>do público</span></div>
-        <div id="c25" class="clip cap" data-start="15.77" data-duration="0.52"><span>LGBT</span></div>
-        <div id="c26" class="clip cap" data-start="16.29" data-duration="0.68"><span>e também</span></div>
-        <div id="c27" class="clip cap low" data-start="16.97" data-duration="0.7"><span>previa</span></div>
-        <div id="c28" class="clip cap low" data-start="17.67" data-duration="0.69"><span>uma criação</span></div>
-        <div id="c29" class="clip cap low" data-start="18.36" data-duration="0.55"><span>de cota,</span></div>
-        <div id="c30" class="clip cap low" data-start="18.91" data-duration="0.96"><span>um percentual</span></div>
-        <div id="c31" class="clip cap low" data-start="19.87" data-duration="0.63"><span>específico</span></div>
-        <div id="c32" class="clip cap low" data-start="20.5" data-duration="0.69"><span>para poder</span></div>
-        <div id="c33" class="clip cap low" data-start="21.19" data-duration="0.58"><span>se atingir</span></div>
-        <div id="c34" class="clip cap low" data-start="21.77" data-duration="1.37"><span>desse objetivo.</span></div>
-        <div id="c35" class="clip cap" data-start="23.14" data-duration="0.23"><span>Nós</span></div>
-        <div id="c36" class="clip cap" data-start="23.37" data-duration="1.14"><span>nos posicionamos</span></div>
-        <div id="c37" class="clip cap" data-start="24.51" data-duration="0.71"><span>enquanto</span></div>
-        <div id="c38" class="clip cap" data-start="25.22" data-duration="0.65"><span>Comissão</span></div>
-        <div id="c39" class="clip cap" data-start="25.87" data-duration="0.71"><span>de Justiça</span></div>
-        <div id="c40" class="clip cap" data-start="26.58" data-duration="0.57"><span>e Redação</span></div>
-        <div id="c41" class="clip cap" data-start="27.15" data-duration="0.65"><span>alegando</span></div>
-        <div id="c42" class="clip cap" data-start="27.8" data-duration="0.28"><span>que</span></div>
-        <div id="c43" class="clip cap" data-start="28.08" data-duration="0.92"><span>a criação</span></div>
-        <div id="c44" class="clip cap" data-start="29.0" data-duration="0.5"><span>de cotas</span></div>
-        <div id="c45" class="clip cap" data-start="29.5" data-duration="0.3"><span>para</span></div>
-        <div id="c46" class="clip cap" data-start="29.8" data-duration="0.71"><span>o público</span></div>
-        <div id="c47" class="clip cap" data-start="30.51" data-duration="0.58"><span>LGBT era</span></div>
-        <div id="c48" class="clip cap" data-start="31.09" data-duration="0.82"><span>uma criação</span></div>
-        <div id="c49" class="clip cap" data-start="31.91" data-duration="1.01"><span>ilegal tendo</span></div>
-        <div id="c50" class="clip cap" data-start="32.92" data-duration="0.57"><span>em vista</span></div>
-        <div id="c51" class="clip cap" data-start="33.49" data-duration="0.5"><span>que</span></div>
-        <div id="c52" class="clip cap" data-start="33.99" data-duration="0.32"><span>não há</span></div>
-        <div id="c53" class="clip cap" data-start="34.31" data-duration="0.92"><span>lei federal</span></div>
-        <div id="c54" class="clip cap" data-start="35.23" data-duration="0.82"><span>que regulamente</span></div>
-        <div id="c55" class="clip cap" data-start="36.05" data-duration="0.86"><span>essa matéria,</span></div>
-        <div id="c56" class="clip cap" data-start="36.91" data-duration="0.47"><span>por isso</span></div>
-        <div id="c57" class="clip cap low" data-start="37.38" data-duration="0.67"><span>esse trecho</span></div>
-        <div id="c58" class="clip cap low" data-start="38.05" data-duration="0.38"><span>do</span></div>
-        <div id="c59" class="clip cap low" data-start="38.43" data-duration="0.23"><span>projeto</span></div>
-        <div id="c60" class="clip cap low" data-start="38.66" data-duration="0.38"><span>de lei</span></div>
-        <div id="c61" class="clip cap low" data-start="39.04" data-duration="0.73"><span>foi derrubado</span></div>
-        <div id="c62" class="clip cap low" data-start="39.77" data-duration="0.59"><span>e foi</span></div>
-        <div id="c63" class="clip cap low" data-start="40.36" data-duration="0.49"><span>retirado</span></div>
-        <div id="c64" class="clip cap low" data-start="40.85" data-duration="0.35"><span>para</span></div>
-        <div id="c65" class="clip cap low" data-start="41.2" data-duration="0.86"><span>que Aracaju</span></div>
-        <div id="c66" class="clip cap" data-start="42.06" data-duration="0.65"><span>não tenha</span></div>
-        <div id="c67" class="clip cap" data-start="42.71" data-duration="0.72"><span>cota para</span></div>
-        <div id="c68" class="clip cap" data-start="43.43" data-duration="0.73"><span>o público</span></div>
-        <div id="c69" class="clip cap" data-start="44.16" data-duration="0.72"><span>LGBT.</span></div>
-        <div id="c70" class="clip cap" data-start="44.88" data-duration="0.5"><span>Já quero</span></div>
-        <div id="c71" class="clip cap" data-start="45.38" data-duration="0.71"><span>ressaltar,</span></div>
-        <div id="c72" class="clip cap" data-start="46.09" data-duration="0.36"><span>nenhum</span></div>
-        <div id="c73" class="clip cap" data-start="46.45" data-duration="0.9"><span>preconceito,</span></div>
-        <div id="c74" class="clip cap" data-start="47.35" data-duration="0.48"><span>nenhuma</span></div>
-        <div id="c75" class="clip cap" data-start="47.83" data-duration="0.65"><span>discussão</span></div>
-        <div id="c76" class="clip cap" data-start="48.48" data-duration="0.54"><span>em relação</span></div>
-        <div id="c77" class="clip cap" data-start="49.02" data-duration="0.85"><span>ao público</span></div>
-        <div id="c78" class="clip cap" data-start="50.12" data-duration="0.31"><span>LGBT,</span></div>
-        <div id="c79" class="clip cap" data-start="50.43" data-duration="0.91"><span>porém nós</span></div>
-        <div id="c80" class="clip cap" data-start="51.34" data-duration="0.83"><span>não podemos</span></div>
-        <div id="c81" class="clip cap" data-start="52.17" data-duration="0.31"><span>criar</span></div>
-        <div id="c82" class="clip cap" data-start="52.48" data-duration="0.53"><span>uma cota</span></div>
-        <div id="c83" class="clip cap" data-start="53.01" data-duration="0.83"><span>específica</span></div>
-        <div id="c84" class="clip cap" data-start="53.84" data-duration="0.61"><span>de emprego</span></div>
-        <div id="c85" class="clip cap" data-start="54.45" data-duration="0.77"><span>de trabalho</span></div>
-        <div id="c86" class="clip cap" data-start="55.22" data-duration="0.58"><span>para esse</span></div>
-        <div id="c87" class="clip cap" data-start="55.8" data-duration="0.94"><span>público,</span></div>
-        <div id="c88" class="clip cap" data-start="56.74" data-duration="0.3"><span>sendo</span></div>
-        <div id="c89" class="clip cap" data-start="57.04" data-duration="0.7"><span>que este</span></div>
-        <div id="c90" class="clip cap" data-start="57.74" data-duration="0.65"><span>público é</span></div>
-        <div id="c91" class="clip cap" data-start="58.39" data-duration="0.45"><span>igual</span></div>
-        <div id="c92" class="clip cap" data-start="58.84" data-duration="0.61"><span>a todos</span></div>
-        <div id="c93" class="clip cap" data-start="59.45" data-duration="0.65"><span>os outros</span></div>
-        <div id="c94" class="clip cap" data-start="60.1" data-duration="0.63"><span>em nossa</span></div>
-        <div id="c95" class="clip cap" data-start="60.73" data-duration="0.99"><span>sociedade.</span></div>
+        <div id="c12" class="clip cap" data-start="6.23" data-duration="0.77"><span>Municipal nós</span></div>
+        <div id="c13" class="clip cap" data-start="14.7" data-duration="1.07"><span>do público</span></div>
+        <div id="c14" class="clip cap" data-start="15.77" data-duration="0.52"><span>LGBT</span></div>
+        <div id="c15" class="clip cap" data-start="16.29" data-duration="0.61"><span>e também</span></div>
+        <div id="c16" class="clip cap" data-start="22.5" data-duration="0.64"><span>desse objetivo.</span></div>
+        <div id="c17" class="clip cap" data-start="23.14" data-duration="0.23"><span>Nós</span></div>
+        <div id="c18" class="clip cap" data-start="23.37" data-duration="1.14"><span>nos posicionamos</span></div>
+        <div id="c19" class="clip cap" data-start="24.51" data-duration="0.71"><span>enquanto</span></div>
+        <div id="c20" class="clip cap" data-start="25.22" data-duration="0.65"><span>Comissão</span></div>
+        <div id="c21" class="clip cap" data-start="25.87" data-duration="0.71"><span>de Justiça</span></div>
+        <div id="c22" class="clip cap" data-start="26.58" data-duration="0.57"><span>e Redação</span></div>
+        <div id="c23" class="clip cap" data-start="27.15" data-duration="0.65"><span>alegando</span></div>
+        <div id="c24" class="clip cap" data-start="27.8" data-duration="0.28"><span>que</span></div>
+        <div id="c25" class="clip cap" data-start="28.08" data-duration="0.92"><span>a criação</span></div>
+        <div id="c26" class="clip cap" data-start="29.0" data-duration="0.5"><span>de cotas</span></div>
+        <div id="c27" class="clip cap" data-start="29.5" data-duration="0.3"><span>para</span></div>
+        <div id="c28" class="clip cap" data-start="29.8" data-duration="0.71"><span>o público</span></div>
+        <div id="c29" class="clip cap" data-start="30.51" data-duration="0.58"><span>LGBT era</span></div>
+        <div id="c30" class="clip cap" data-start="31.09" data-duration="0.82"><span>uma criação</span></div>
+        <div id="c31" class="clip cap" data-start="31.91" data-duration="1.01"><span>ilegal tendo</span></div>
+        <div id="c32" class="clip cap" data-start="32.92" data-duration="0.57"><span>em vista</span></div>
+        <div id="c33" class="clip cap" data-start="33.49" data-duration="0.5"><span>que</span></div>
+        <div id="c34" class="clip cap" data-start="33.99" data-duration="0.32"><span>não há</span></div>
+        <div id="c35" class="clip cap" data-start="34.31" data-duration="0.92"><span>lei federal</span></div>
+        <div id="c36" class="clip cap" data-start="35.23" data-duration="0.82"><span>que regulamente</span></div>
+        <div id="c37" class="clip cap" data-start="36.05" data-duration="0.86"><span>essa matéria,</span></div>
+        <div id="c38" class="clip cap" data-start="36.91" data-duration="0.39"><span>por isso</span></div>
+        <div id="c39" class="clip cap" data-start="41.7" data-duration="0.36"><span>que Aracaju</span></div>
+        <div id="c40" class="clip cap" data-start="42.06" data-duration="0.65"><span>não tenha</span></div>
+        <div id="c41" class="clip cap" data-start="42.71" data-duration="0.72"><span>cota para</span></div>
+        <div id="c42" class="clip cap" data-start="43.43" data-duration="0.73"><span>o público</span></div>
+        <div id="c43" class="clip cap" data-start="44.16" data-duration="0.72"><span>LGBT.</span></div>
+        <div id="c44" class="clip cap" data-start="44.88" data-duration="0.5"><span>Já quero</span></div>
+        <div id="c45" class="clip cap" data-start="45.38" data-duration="0.71"><span>ressaltar,</span></div>
+        <div id="c46" class="clip cap" data-start="46.09" data-duration="0.36"><span>nenhum</span></div>
+        <div id="c47" class="clip cap" data-start="46.45" data-duration="0.9"><span>preconceito,</span></div>
+        <div id="c48" class="clip cap" data-start="47.35" data-duration="0.48"><span>nenhuma</span></div>
+        <div id="c49" class="clip cap" data-start="47.83" data-duration="0.65"><span>discussão</span></div>
+        <div id="c50" class="clip cap" data-start="48.48" data-duration="0.54"><span>em relação</span></div>
+        <div id="c51" class="clip cap" data-start="49.02" data-duration="0.85"><span>ao público</span></div>
+        <div id="c52" class="clip cap" data-start="50.12" data-duration="0.31"><span>LGBT,</span></div>
+        <div id="c53" class="clip cap" data-start="50.43" data-duration="0.91"><span>porém nós</span></div>
+        <div id="c54" class="clip cap" data-start="51.34" data-duration="0.83"><span>não podemos</span></div>
+        <div id="c55" class="clip cap" data-start="52.17" data-duration="0.31"><span>criar</span></div>
+        <div id="c56" class="clip cap" data-start="52.48" data-duration="0.53"><span>uma cota</span></div>
+        <div id="c57" class="clip cap" data-start="53.01" data-duration="0.83"><span>específica</span></div>
+        <div id="c58" class="clip cap" data-start="53.84" data-duration="0.61"><span>de emprego</span></div>
+        <div id="c59" class="clip cap" data-start="54.45" data-duration="0.77"><span>de trabalho</span></div>
+        <div id="c60" class="clip cap" data-start="55.22" data-duration="0.58"><span>para esse</span></div>
+        <div id="c61" class="clip cap" data-start="55.8" data-duration="0.94"><span>público,</span></div>
+        <div id="c62" class="clip cap" data-start="56.74" data-duration="0.3"><span>sendo</span></div>
+        <div id="c63" class="clip cap" data-start="57.04" data-duration="0.7"><span>que este</span></div>
+        <div id="c64" class="clip cap" data-start="57.74" data-duration="0.65"><span>público é</span></div>
+        <div id="c65" class="clip cap" data-start="58.39" data-duration="0.45"><span>igual</span></div>
+        <div id="c66" class="clip cap" data-start="58.84" data-duration="0.61"><span>a todos</span></div>
+        <div id="c67" class="clip cap" data-start="59.45" data-duration="0.65"><span>os outros</span></div>
+        <div id="c68" class="clip cap" data-start="60.1" data-duration="0.63"><span>em nossa</span></div>
+        <div id="c69" class="clip cap" data-start="60.73" data-duration="0.99"><span>sociedade.</span></div>
       </div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
 
-      const enter = (el, t) => tl.fromTo(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, t);
-      const leave = (els, t) => tl.to(els, { y: 40, opacity: 0, duration: 0.25, ease: "power2.in" }, t);
+      const enter = (el, t) => tl.fromTo(el, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, t);
+      const leave = (els, t) => tl.to(els, { opacity: 0, scale: 0.98, duration: 0.35, ease: "power2.in" }, t);
+
+      // fades do vídeo: abre do preto, respiros nas viradas de assunto, fecha no preto
+      tl.fromTo("#fadeI", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.out" }, 0);
+      [[22.72, 23.12], [44.30, 44.86]].forEach(([a, b]) => {
+        const m = (a + b) / 2;
+        tl.fromTo("#fadeI", { opacity: 0 }, { opacity: 0.85, duration: m - a, ease: "sine.in", immediateRender: false }, a);
+        tl.to("#fadeI", { opacity: 0, duration: b - m, ease: "sine.out" }, m);
+      });
+      tl.to("#fadeI", { opacity: 1, duration: 0.6, ease: "power1.in" }, 61.21);
       const mark = (el, t, d = 0.5) => tl.fromTo(el, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: d, ease: "power2.out" }, t);
 
       // 1) cabeçalho

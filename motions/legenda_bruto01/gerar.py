@@ -92,8 +92,23 @@ HL_COTAS = box(155 - 75, 482 - 412, 380 - 75, 493 - 412, SB)
 STRIKE = (f"left:{(155 - 75) * SB:.0f}px;top:{(487.5 - 412) * SB - 3:.0f}px;"
           f"width:{(380 - 155) * SB:.0f}px;")
 
+# enquanto o documento está na tela, não há legenda
+visiveis = []
+for s, d, t in caps:
+    if in_doc(s + LEAD):
+        fim_doc = next(b for a, b in DOCS if a - 0.05 <= s + LEAD < b)
+        if s + d - fim_doc < 0.25:
+            continue
+        d, s = round(s + d - fim_doc, 2), fim_doc  # frase continua depois do documento: entra quando ele sai
+    for a, b in DOCS:
+        if s < a < s + d:
+            d = round(a - s, 2)  # corta a legenda quando o documento entra
+    if d >= 0.15:
+        visiveis.append((s, d, t))
+caps = visiveis
+
 cap_html = "\n".join(
-    f'        <div id="c{i}" class="clip cap{" low" if in_doc(s + LEAD) else ""}" data-start="{s}" '
+    f'        <div id="c{i}" class="clip cap" data-start="{s}" '
     f'data-duration="{d}"><span>{html.escape(t)}</span></div>'
     for i, (s, d, t) in enumerate(caps)
 )
@@ -114,7 +129,6 @@ page = f"""<!doctype html>
       /* Legendas: CalSans branca, sem contorno, poucas palavras, sem animação */
       #caps {{ position: absolute; inset: 0; }}
       .cap {{ position: absolute; left: 60px; top: 1110px; width: 960px; height: 140px; display: flex; align-items: center; justify-content: center; }}
-      .cap.low {{ top: 1236px; }}
       .cap span {{
         display: block; color: #fff; font-family: "Cal Sans", sans-serif; font-size: 78px; line-height: 1.05;
         letter-spacing: -0.035em; text-align: center; white-space: nowrap;
@@ -123,7 +137,7 @@ page = f"""<!doctype html>
 
       /* Trechos do projeto de lei: abaixo do rosto, sem cobrir a cabeça */
       .doc {{ position: absolute; inset: 0; }}
-      .paper {{ position: absolute; left: 70px; top: 925px; width: 940px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.45); }}
+      .paper {{ position: absolute; left: 70px; top: 1080px; width: 940px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.45); }}
       #paperA {{ height: 303px; }}
       .paperB {{ height: 279px; }}
       .paper img {{ position: absolute; left: 0; width: 940px; }}
@@ -139,7 +153,7 @@ page = f"""<!doctype html>
       .hl {{ position: absolute; background: rgba(255,214,0,0.55); mix-blend-mode: multiply; border-radius: 4px; }}
       .strike {{ position: absolute; height: 6px; background: #e11d2e; border-radius: 3px; }}
       #stamp {{
-        position: absolute; left: 690px; top: 878px; padding: 4px 22px; border: 7px solid #e11d2e; border-radius: 12px;
+        position: absolute; left: 690px; top: 1033px; padding: 4px 22px; border: 7px solid #e11d2e; border-radius: 12px;
         color: #e11d2e; font-family: "Cal Sans", sans-serif; font-size: 54px; letter-spacing: 0.04em; background: rgba(255,255,255,0.94);
       }}
     </style>
@@ -147,6 +161,9 @@ page = f"""<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
       <video id="bruto" class="clip" src="assets/bruto.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" data-has-audio="true" playsinline></video>
+
+      <!-- camada preta usada nos fades -->
+      <div id="fade" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3" data-track-kind="graphics" style="position:absolute;inset:0;pointer-events:none;"><div id="fadeI" style="position:absolute;inset:0;background:#000;opacity:1;"></div></div>
 
       <!-- 1) cabeçalho: autoria e ementa -->
       <div id="docA" class="clip doc" data-start="{DOCS[0][0]}" data-duration="{DOCS[0][1] - DOCS[0][0]:.1f}" data-track-index="1" data-track-kind="graphics" data-layout-allow-overlap>
@@ -189,8 +206,17 @@ page = f"""<!doctype html>
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});
 
-      const enter = (el, t) => tl.fromTo(el, {{ y: 60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, t);
-      const leave = (els, t) => tl.to(els, {{ y: 40, opacity: 0, duration: 0.25, ease: "power2.in" }}, t);
+      const enter = (el, t) => tl.fromTo(el, {{ opacity: 0, scale: 0.96 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }}, t);
+      const leave = (els, t) => tl.to(els, {{ opacity: 0, scale: 0.98, duration: 0.35, ease: "power2.in" }}, t);
+
+      // fades do vídeo: abre do preto, respiros nas viradas de assunto, fecha no preto
+      tl.fromTo("#fadeI", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.5, ease: "power1.out" }}, 0);
+      [[22.72, 23.12], [44.30, 44.86]].forEach(([a, b]) => {{
+        const m = (a + b) / 2;
+        tl.fromTo("#fadeI", {{ opacity: 0 }}, {{ opacity: 0.85, duration: m - a, ease: "sine.in", immediateRender: false }}, a);
+        tl.to("#fadeI", {{ opacity: 0, duration: b - m, ease: "sine.out" }}, m);
+      }});
+      tl.to("#fadeI", {{ opacity: 1, duration: 0.6, ease: "power1.in" }}, {DUR - 0.6:.2f});
       const mark = (el, t, d = 0.5) => tl.fromTo(el, {{ scaleX: 0, transformOrigin: "0% 50%" }}, {{ scaleX: 1, duration: d, ease: "power2.out" }}, t);
 
       // 1) cabeçalho
