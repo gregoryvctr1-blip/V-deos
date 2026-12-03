@@ -9,6 +9,7 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
       #root { width: 100%; height: 100%; position: relative; }
+      #cam { position: absolute; inset: 0; overflow: hidden; }
       #bruto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
 
       /* Legendas: CalSans branca, sem contorno, poucas palavras, sem animação */
@@ -45,10 +46,10 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="61.81" data-width="1080" data-height="1920">
-      <video id="bruto" class="clip" src="assets/bruto.mp4" data-start="0" data-duration="61.81" data-track-index="0" data-has-audio="true" playsinline></video>
+      <div id="cam">
+        <video id="bruto" class="clip" src="assets/bruto.mp4" data-start="0" data-duration="61.81" data-track-index="0" data-has-audio="true" playsinline></video>
+      </div>
 
-      <!-- camada preta usada nos fades -->
-      <div id="fade" class="clip" data-start="0" data-duration="61.81" data-track-index="3" data-track-kind="graphics" style="position:absolute;inset:0;pointer-events:none;"><div id="fadeI" style="position:absolute;inset:0;background:#000;opacity:1;"></div></div>
 
       <!-- 1) cabeçalho: autoria e ementa -->
       <div id="docA" class="clip doc" data-start="7.0" data-duration="7.7" data-track-index="1" data-track-kind="graphics" data-layout-allow-overlap>
@@ -163,14 +164,26 @@
       const enter = (el, t) => tl.fromTo(el, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, t);
       const leave = (els, t) => tl.to(els, { opacity: 0, scale: 0.98, duration: 0.35, ease: "power2.in" }, t);
 
-      // fades do vídeo: abre do preto, respiros nas viradas de assunto, fecha no preto
-      tl.fromTo("#fadeI", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.out" }, 0);
-      [[22.72, 23.12], [44.30, 44.86]].forEach(([a, b]) => {
-        const m = (a + b) / 2;
-        tl.fromTo("#fadeI", { opacity: 0 }, { opacity: 0.85, duration: m - a, ease: "sine.in", immediateRender: false }, a);
-        tl.to("#fadeI", { opacity: 0, duration: b - m, ease: "sine.out" }, m);
-      });
-      tl.to("#fadeI", { opacity: 1, duration: 0.6, ease: "power1.in" }, 61.21);
+      // zoom leve da câmera (centrado no rosto): aproximações lentas e "socos" curtos na ênfase
+      tl.set("#cam", { scale: 1, transformOrigin: "50% 32%" }, 0);
+      const Z = [
+        // [início, duração, escala final, ease]
+        [0.0, 3.2, 1.06, "sine.inOut"],      // abertura: aproxima devagar
+        [3.25, 0.35, 1.10, "power2.out"],    // "É isso mesmo": soco
+        [5.2, 1.6, 1.00, "sine.inOut"],      // "Hoje na Câmara": afasta
+        [6.8, 16.0, 1.05, "none"],           // projeto: deriva lenta
+        [23.1, 0.9, 1.00, "sine.inOut"],     // "Nós nos posicionamos": afasta
+        [24.0, 9.9, 1.05, "none"],           // argumento: aproxima devagar
+        [34.0, 0.35, 1.09, "power2.out"],    // "não há lei federal": soco
+        [36.9, 1.2, 1.02, "sine.inOut"],     // volta
+        [38.1, 6.6, 1.06, "none"],
+        [44.85, 0.9, 1.00, "sine.inOut"],    // "Já quero ressaltar": afasta
+        [45.8, 4.6, 1.05, "none"],
+        [50.4, 0.35, 1.09, "power2.out"],    // "porém": soco
+        [51.0, 5.7, 1.01, "sine.inOut"],     // afasta devagar
+        [56.7, 61.81 - 56.7, 1.07, "sine.in"], // fecho: aproxima até o fim
+      ];
+      Z.forEach(([t, d, s, e]) => tl.to("#cam", { scale: s, duration: d, ease: e }, t));
       const mark = (el, t, d = 0.5) => tl.fromTo(el, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: d, ease: "power2.out" }, t);
 
       // 1) cabeçalho
