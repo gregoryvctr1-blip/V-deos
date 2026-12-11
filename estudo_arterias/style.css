@@ -16,6 +16,7 @@ button{cursor:pointer}
 header{background:var(--band);color:#fff}
 .top{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 header h1{font-size:clamp(32px,5vw,50px)}
+header .kick{font-weight:600;opacity:.85;margin-bottom:6px}
 header p{margin:8px 0 0;opacity:.88;max-width:60ch}
 .stats{display:flex;gap:28px}
 .stats div{font-size:14px;opacity:.9}
