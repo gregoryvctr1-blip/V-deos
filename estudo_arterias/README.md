@@ -1,27 +1,32 @@
-# Estudo das Artérias 🩸
+# Estudo das Artérias
 
-Programa em Python para estudar a aorta e seus ramos (tórax, abdome, pelve,
-membro superior e inferior), baseado no esquema do quadro branco.
+Página para estudar a aorta e seus ramos (tórax, abdome, pelve, membros superior
+e inferior). Feita só com HTML, CSS e JavaScript: não precisa instalar nada.
 
-## Como rodar
-Só precisa do Python 3 (não precisa instalar nada):
+## Como abrir
+Dê dois cliques em **`index.html`** e ele abre no navegador.
+No VS Code, dá também para usar a extensão **Live Server**:
+clique com o botão direito em `index.html` e escolha "Open with Live Server".
 
-```bash
-python3 arterias.py
-```
+## Arquivos
+| Arquivo      | O que tem                                              |
+|--------------|--------------------------------------------------------|
+| `index.html` | A estrutura da página (cabeçalho, mapa, abas)          |
+| `style.css`  | O visual: cores (no topo, em `:root`), fontes, botões  |
+| `app.js`     | O funcionamento: árvore, quiz, flashcards, trajeto...  |
+| `dados.js`   | A lista de artérias. **Edite aqui** para corrigir/adicionar |
 
-## Modos
-1. **Ver a árvore** – mostra a árvore completa ou de uma parte (tronco celíaco, ilíaca interna...)
-2. **De onde sai essa artéria?** – múltipla escolha
-3. **Qual é ramo de...?** – múltipla escolha
-4. **Escrever os ramos de memória** – aceita sem acento e abreviado (`gastrica esq`, `pancreaticoduodenal sup`)
-5. **Montar o trajeto** – ordenar o caminho Aorta → ... → artéria
-6. **Ascendente, arco, torácica ou abdominal?**
-7. **Ordenar os ramos da aorta abdominal**
-8. **Simulado** – mistura tudo
-9. **Pontos fracos** – mostra o que você mais erra
+## Modos de estudo
+- **Mapa:** toque num vaso do desenho para ver os ramos dele
+- **Árvore:** todos os ramos em ordem, com dicas e busca
+- **Quiz:** de onde sai, qual é ramo, de qual parte da aorta
+- **Flashcards:** lembre os ramos e vire o cartão
+- **Trajeto:** monte o caminho do sangue da aorta até a artéria
+- **Escrever ramos:** de memória (aceita sem acento e abreviado)
 
-O progresso fica salvo em `progresso.json`, e as perguntas que você erra aparecem mais vezes.
+O progresso fica salvo no navegador, e o que você erra volta mais vezes.
 
-Para adicionar ou corrigir artérias, edite a árvore no começo de `arterias.py`
-(cada artéria é `A("nome", "dica", [ramos])`).
+## Editando as artérias
+Em `dados.js`, cada artéria é `A("Nome", "dica", [ ramos ])`.
+Salve e recarregue a página (F5). Se aparecer "Erro no dados.js",
+provavelmente falta uma vírgula, aspas ou colchete.

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo das artérias</title>
+<meta name="claude:search" content="Aplicativo de estudo de anatomia das artérias: a aorta e seus ramos no tórax, abdome, pelve e membros. Tem um mapa arterial clicável, árvore de ramos, quiz de múltipla escolha, flashcards, montagem de trajeto e escrita de ramos de memória. Visual em vermelho arterial sobre branco, como um atlas de anatomia interativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+ <div class="top">
+  <div>
+   <h1>Estudo das artérias</h1>
+   <p>A aorta e seus ramos, do arco ao pé. Toque numa artéria do mapa para estudar a árvore dela, depois teste-se nos quizzes.</p>
+  </div>
+  <div class="stats">
+   <div><b id="sResp">0</b>respondidas</div>
+   <div><b id="sPct">–</b>de acerto</div>
+   <div><b id="sDom">0</b>dominadas</div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <aside>
+  <div class="wrap">
+   <h2>Mapa arterial</h2>
+   <p>Esquema: toque num vaso para ver os ramos.</p>
+   <svg id="mapa" viewBox="0 0 320 640" role="img" aria-label="Esquema da aorta e seus principais ramos">
+    <g fill="var(--skin)">
+     <ellipse cx="160" cy="34" rx="30" ry="34"/>
+     <path d="M112 78 Q160 64 208 78 L262 110 Q280 118 284 140 L300 300 Q302 316 290 318 L280 318 L262 160 L236 150 L238 400 L250 612 Q250 628 236 628 L196 628 L170 440 L150 440 L124 628 L84 628 Q70 628 70 612 L82 400 L84 150 L58 160 L40 318 L30 318 Q18 316 20 300 L36 140 Q40 118 58 110 Z"/>
+    </g>
+    <line x1="80" y1="214" x2="240" y2="214" stroke="var(--mut)" stroke-dasharray="4 5" stroke-width="1.5"/>
+    <text x="206" y="208" style="font-size:11px;fill:var(--mut)">diafragma</text>
+    <path d="M168 126 q-26 -4 -30 -30 q2 -22 26 -22 q12 0 18 10 q8 -10 20 -6 q16 8 8 30 q-10 20 -42 18z" fill="var(--red)" opacity=".85"/>
+    <text x="118" y="140" style="font-size:11px;fill:var(--mut)">coração</text>
+    <g class="hit" data-n="Aorta">
+     <path class="v" stroke-width="9" d="M164 96 L164 70 Q164 52 182 52 Q196 52 196 70 L196 410"/>
+     <text x="204" y="190">Aorta</text>
+    </g>
+    <g class="hit" data-n="Tronco braquiocefálico">
+     <path class="v" stroke-width="5" d="M170 54 L148 22 M148 22 L144 2 M148 22 L112 98 L96 120 L78 300"/>
+     <text x="8" y="92">Subclávia D.</text>
+    </g>
+    <g class="hit" data-n="Artéria carótida comum esquerda">
+     <path class="v" stroke-width="5" d="M182 52 L176 2"/>
+     <text x="188" y="14">Carótida comum E.</text>
+    </g>
+    <g class="hit" data-n="Artéria subclávia esquerda">
+     <path class="v" stroke-width="5" d="M190 56 L214 98 L230 118 L248 230 L260 300"/>
+     <text x="240" y="100">Subclávia E.</text>
+    </g>
+    <g class="hit" data-n="Tronco celíaco">
+     <path class="v" stroke-width="4" d="M196 234 L226 228 M216 230 L232 216 M216 230 L234 244"/>
+     <text x="236" y="236">T. celíaco</text>
+    </g>
+    <g class="hit" data-n="Artéria mesentérica superior">
+     <path class="v" stroke-width="4" d="M196 252 Q170 268 150 300 Q140 318 146 336"/>
+     <text x="82" y="254">Mesentérica sup.</text>
+    </g>
+    <g class="hit" data-n="Artérias renais">
+     <path class="v" stroke-width="4" d="M196 284 L236 284 M196 284 L160 284"/>
+     <ellipse cx="148" cy="286" rx="10" ry="18" fill="var(--soft)" stroke="var(--red)" stroke-width="2"/>
+     <ellipse cx="248" cy="286" rx="10" ry="18" fill="var(--soft)" stroke="var(--red)" stroke-width="2"/>
+     <text x="232" y="318">Renais</text>
+    </g>
+    <g class="hit" data-n="Artéria mesentérica inferior">
+     <path class="v" stroke-width="4" d="M196 350 Q222 360 228 384"/>
+     <text x="214" y="404">Mesentérica inf.</text>
+    </g>
+    <g class="hit" data-n="Artéria ilíaca interna">
+     <path class="v" stroke-width="4" d="M168 450 L176 478 M222 450 L212 478"/>
+     <text x="194" y="502" text-anchor="middle">Ilíacas int.</text>
+    </g>
+    <g class="hit" data-n="Artérias ilíacas comuns">
+     <path class="v" stroke-width="7" d="M196 410 L166 448 M196 410 L224 448"/>
+     <text x="228" y="430">Ilíacas comuns</text>
+    </g>
+    <g class="hit" data-n="Artéria ilíaca externa">
+     <path class="v" stroke-width="5" d="M166 448 L130 500 L114 600 L104 622 M224 448 L232 500 L226 600 L236 622"/>
+     <text x="60" y="490">Ilíaca ext.</text>
+     <text x="66" y="556">Femoral</text>
+     <text x="244" y="590">poplítea</text>
+    </g>
+   </svg>
+  </div>
+ </aside>
+
+ <section>
+  <nav id="tabs" aria-label="Modos de estudo">
+   <button data-m="arvore">Árvore</button>
+   <button data-m="quiz">Quiz</button>
+   <button data-m="flash">Flashcards</button>
+   <button data-m="trajeto">Trajeto</button>
+   <button data-m="escrever">Escrever ramos</button>
+  </nav>
+  <div id="panel" class="panel"></div>
+  <div class="weak">
+   <h3>Seus pontos fracos</h3>
+   <div id="weak" class="bars"></div>
+  </div>
+ </section>
+</main>
+<footer>Esquema simplificado, não está em escala. O progresso fica salvo neste navegador.</footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
