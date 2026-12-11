@@ -12,9 +12,12 @@ CAPS = [  # (inicio, fim, texto) em segundos do vídeo final
 ]
 # (tempo, duracao, escala, ease, origem) — cortes secos = duracao 0
 ZOOM = [
-    (0.0, 3.70, 1.05, "none", "55% 30%"),
+    (0.0, 3.70, 1.04, "none", "55% 30%"),
     (3.70, 0, 1.17, "none", "55% 28%"), (3.70, 3.6, 1.20, "none", "55% 28%"),
-    (7.30, 0, 1.00, "none", "55% 30%"), (7.30, 5.5, 1.05, "none", "55% 30%"),
+    (7.30, 0, 1.00, "none", "55% 30%"), (7.30, 3.1, 1.03, "none", "55% 30%"),
+    # punch-in em "tem que responder no rigor da lei": o corte para o próximo
+    # trecho (plano aberto, 1.0) vira uma mudança clara de enquadramento em vez de jump cut
+    (10.40, 0, 1.22, "none", "52% 27%"), (10.40, 2.40, 1.25, "none", "52% 27%"),
     (12.80, 0, 1.00, "none", "50% 30%"),
     (86.00, 0, 1.12, "none", "50% 30%"), (86.00, DUR - 86.0, 1.15, "none", "50% 30%"),
 ]
